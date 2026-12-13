@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>🛒 영상 속 상품 모음</title>
+<style>
+body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f6f6f8;color:#222}
+h1{font-size:20px;margin:18px 14px 6px} .hint{margin:0 14px 10px;color:#666;font-size:13px}
+#q{box-sizing:border-box;width:calc(100% - 28px);margin:0 14px 12px;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:0 14px 20px}
+.it{display:block;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#222;box-shadow:0 1px 3px #0002}
+.it img,.noimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee;font-size:40px;text-align:center;line-height:160px}
+.tx{padding:8px} .no{display:inline-block;background:#e8384f;color:#fff;border-radius:6px;padding:1px 7px;font-size:14px;margin-bottom:4px}
+.nm{display:block;font-size:14px;line-height:1.35;max-height:3.9em;overflow:hidden} .pr{display:block;font-weight:bold;margin-top:4px}
+footer{color:#888;font-size:12px;padding:10px 14px 30px;line-height:1.5}
+</style></head><body>
+<h1>🛒 영상 속 상품 모음</h1><p class="hint">영상에서 말한 <b>번호</b>를 검색하거나 눌러 주세요 · 총 0개</p>
+<input id="q" type="search" inputmode="numeric" placeholder="번호 또는 상품 이름 검색 (예: 12)">
+<div class="grid" id="g"></div>
+<footer>이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+마지막 업데이트 2026-12-13 21:08</footer>
+<script>
+const q=document.getElementById('q'),its=[...document.querySelectorAll('.it')];
+function f(){const v=q.value.trim().toLowerCase();its.forEach(e=>{const k=e.dataset.k;
+e.style.display=!v||(/^\d+$/.test(v)?k.split(' ')[0]===v:k.includes(v))?'':'none'})}
+q.addEventListener('input',f);const h=location.hash.slice(1);if(h){q.value=decodeURIComponent(h);f()}
+</script></body></html>
